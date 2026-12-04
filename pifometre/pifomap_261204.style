@@ -983,7 +983,7 @@
             }
         },
         {
-            "id": "polygones_qa_doublons",
+            "id": "polygones_qa_doublons_numeros",
             "source": "polygones_qa_doublons_numeros",
             "type": "line",
             "minzoom" : 13,
@@ -993,7 +993,8 @@
             },
             "paint": {
                 "line-color":"purple",
-                "line-width":5
+                "line-width":5,
+                "line-opacity":0.75
             }
         },
         {

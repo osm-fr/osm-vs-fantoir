@@ -51,7 +51,9 @@
                                             [["points_nommes_non_rapproches_voie_BDTOPO",
                                             "points_nommes_non_rapproches_filaire_COMMUNE"],"aliens"]],
                                ["Lieux-dits ",
-                                            [["points_nommes_non_rapproches_CADASTRE"],"aliens"]]
+                                            [["points_nommes_non_rapproches_CADASTRE"],"aliens"]],
+                               ["Doublons à corriger",
+                                            [["polygones_qa_doublons_numeros"],"beta"]]
 
                            ])
     TOC_GROUPES = new Map([
@@ -85,7 +87,9 @@
         ["points_nommes_non_rapproches_OSM_voie",["Introuvables ailleurs",
                                 ["points_nommes_non_rapproches_OSM_voie"],"bleugris"]],
         ["points_nommes_non_rapproches_OSM_lieu_dit",["Introuvables ailleurs",
-                                ["points_nommes_non_rapproches_OSM_lieu_dit"],"bleugris"]]
+                                ["points_nommes_non_rapproches_OSM_lieu_dit"],"bleugris"]],
+        ["polygones_qa_doublons_numeros",["Numéros OSM en double",
+                                ["polygones_qa_doublons_numeros"],"bleugris"]]
                             ])
 
     RASTER_LABELS = new Map([["BD-Horto","IGN BD Ortho"],
@@ -1406,7 +1410,7 @@
                     poly] = qa_doublons_numeros[s]
                 if (poly.type == 'Polygon'){
                     fantoir_affiche = get_fantoir_affiche(fantoir) == fantoir ?null:get_fantoir_affiche(fantoir)
-                    res.features.push(get_geojson_poly(poly,{'fantoir':fantoir,'fantoir_affiche':fantoir_affiche,'source':'OSM'}))
+                    res.features.push(get_geojson_poly(poly,{'numero':numero,'fantoir':fantoir,'fantoir_affiche':fantoir_affiche,'source':'OSM'}))
                 }
             }
             map.getSource('polygones_qa_doublons_numeros').setData(res)
