@@ -22,13 +22,16 @@ def lower_precision(emprises):
 
 params = cgi.FieldStorage()
 insee = params['insee'].value
-# insee = '50411'
+# insee = '95219'
 
 emprises = {}
 emprises_numeros = {}
 
 poly_data = sql_get_data('rendu_bano_polygones',{'code_insee':insee})
 jpoly_data = [[d[0],d[1],d[2],json.loads(d[3])] for d in poly_data]
+
+poly_data_qa_doublons_numeros = sql_get_data('rendu_bano_qa_polygones_doublons_numeros',{'code_insee':insee})
+jpoly_data_qa_doublons_numeros = [[d[0],d[1],json.loads(d[2])] for d in poly_data_qa_doublons_numeros]
 
 polycommune_data = sql_get_data('rendu_bano_contour_communal',{'code_insee':insee})
 jpolycommune_data = [[json.loads(d[0])] for d in polycommune_data]
@@ -81,4 +84,4 @@ emprises = lower_precision(emprises)
 emprises_numeros = lower_precision(emprises_numeros)
 
 print("Content-Type: application/json\n")
-print(json.JSONEncoder().encode([jpolycommune_data,jfilaire_data,jpoly_data,point_adresses_data,point_nommes_data,emprises,emprises_numeros]))
+print(json.JSONEncoder().encode([jpolycommune_data,jfilaire_data,jpoly_data,point_adresses_data,point_nommes_data,emprises,emprises_numeros,jpoly_data_qa_doublons_numeros]))

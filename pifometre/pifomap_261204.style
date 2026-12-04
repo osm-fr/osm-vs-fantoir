@@ -122,6 +122,12 @@
                           "features": []
                 }
         },
+        "polygones_qa_doublons_numeros": {
+        "type": "geojson",
+        "data": {"type": "FeatureCollection",
+                          "features": []
+                }
+        },
         "polygones_convexhull": {
         "type": "geojson",
         "data": {"type": "FeatureCollection",
@@ -974,6 +980,20 @@
                 "line-color":["case",["!=", ["to-string",["get","statut"]],""], "grey","red"],
                 "line-width":10,
                 "line-opacity":0.25
+            }
+        },
+        {
+            "id": "polygones_qa_doublons",
+            "source": "polygones_qa_doublons_numeros",
+            "type": "line",
+            "minzoom" : 13,
+            "layout": {
+                "line-join":"round",
+                "line-cap":"round"
+            },
+            "paint": {
+                "line-color":"purple",
+                "line-width":5
             }
         },
         {

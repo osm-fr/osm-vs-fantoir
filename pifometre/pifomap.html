@@ -24,7 +24,7 @@
 <link rel="search" type="application/opensearchdescription+xml" title="Pifomètre BANO" href="opensearch.xml" />
 
 <script>
-    STYLEFILE = 'pifomap_261120'
+    STYLEFILE = 'pifomap_261204'
 
     // FILTRES_TYPE = [["voie",true],
     //            ["lieudit",true]]
@@ -1348,7 +1348,8 @@
                 point_numero_data,
                 point_nomme_data,
                 raw_emprises,
-                addr_emprises] = data
+                addr_emprises,
+                qa_doublons_numeros] = data
 
             emprises = new Map(Object.entries(raw_emprises));
             emprises_numeros = new Map(Object.entries(addr_emprises));
@@ -1397,6 +1398,18 @@
                 }
             }
             map.getSource('polygones_convexhull').setData(res)
+
+            res = JSON.parse(JSON.stringify(EMPTY_GEOJSON))
+            for (s=0;s<qa_doublons_numeros.length;s++){
+                let [fantoir,
+                    numero,
+                    poly] = qa_doublons_numeros[s]
+                if (poly.type == 'Polygon'){
+                    fantoir_affiche = get_fantoir_affiche(fantoir) == fantoir ?null:get_fantoir_affiche(fantoir)
+                    res.features.push(get_geojson_poly(poly,{'fantoir':fantoir,'fantoir_affiche':fantoir_affiche,'source':'OSM'}))
+                }
+            }
+            map.getSource('polygones_qa_doublons_numeros').setData(res)
 
             res_points_nommes_non_rapproches_CADASTRE = JSON.parse(JSON.stringify(EMPTY_GEOJSON))
             res_points_nommes_non_rapproches_voie_BDTOPO = JSON.parse(JSON.stringify(EMPTY_GEOJSON))
@@ -2164,6 +2177,8 @@
                     <div class="famille_filtres aliens"></div>
                     <h3>Données OSM</h3>
                     <div class="famille_filtres OSM"></div>
+                    <h3>Expérimental</h3>
+                    <div class="famille_filtres beta"></div>
                 </div>
                 <div class="en_tete">
                     <h2>Fonds de carte</h2>
