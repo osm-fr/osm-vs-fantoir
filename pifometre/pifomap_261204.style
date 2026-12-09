@@ -998,6 +998,23 @@
             }
         },
         {
+            "id": "polygones_qa_doublons_numeros_texte",
+            "source": "polygones_qa_doublons_numeros",
+            "type": "symbol",
+            "minzoom" : 18,
+            "layout": {
+                "text-field": ["get", "numero"],
+                "text-overlap":"cooperative",
+                "text-justify": "auto",
+                "symbol-placement": "line"
+                },
+            "paint": {
+                "text-color":"purple",
+                "text-halo-color": "white",
+                "text-halo-width": 2
+            }
+        },
+        {
             "id": "polygones_texte",
             "source": "polygones_convexhull",
             "type": "symbol",

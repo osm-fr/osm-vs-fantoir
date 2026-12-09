@@ -5,7 +5,8 @@ AS
         fantoir
 FROM    bano_adresses
 WHERE   code_insee = '__code_insee__' AND
-        source = 'OSM'
+        source = 'OSM' AND
+        addr IS NULL
 GROUP BY 1,2
 HAVING COUNT(*) > 1)
 SELECT fantoir,
