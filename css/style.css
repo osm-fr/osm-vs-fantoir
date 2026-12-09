@@ -1674,11 +1674,8 @@ fieldset legend {
 	margin:0;
 	width:15%;
 	height:calc(100% - 4px);
-	/*overflow-y: auto;*/
-	border-right: solid lightblue 2px;
 	border-top: solid lightblue 2px;
-	border-bottom: none;
-	border-left: none;
+	border-right: solid lightblue 2px;
 }
 .panneau_map.pifodrome {
 	padding: 10px;
@@ -1989,11 +1986,10 @@ fieldset legend {
 }
 /*------------ Pifodrome ------------*/
 #reponse #map_div.pifodrome {
-	float: left;
-	margin:0 0 0 -3px;
-	width:calc(84% - 5px);
+	clear: none;
+	width:calc(85% - 24px);
 	height:calc(100% - 5px);
-	border:2px solid lightblue;
+	border-top:2px solid lightblue;
 }
 
 /*-------------------------------------------------------------*/

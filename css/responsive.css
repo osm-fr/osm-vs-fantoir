@@ -4,7 +4,7 @@
     #boutons-filtres.pifo {font-size: 0.7em;}
     #boutons-filtres ul {padding: 0;}
     .tablesorter-default {font-size: 0.9em;}
-    #pifostats.pifodrome h3 {font-size: 0.8em}
+    #pifostats.pifodrome h3, .pifodrome #descriptif h3 {font-size: 0.8em}
     #stats_contenu .monte, #stats_contenu .baisse, #stats_contenu .stagne {padding-left: 30px; background-size: 20px;}
     #pifostats.pifodrome p {font-size: 0.75em;  margin: 0.4em 0 0 10px;}
 }
